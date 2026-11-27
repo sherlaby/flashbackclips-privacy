@@ -1,26 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashback Clips · Open Source</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { max-width: 44rem; margin: 2.5rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
-  h1 { line-height: 1.2; }
-  a { text-underline-offset: .15em; }
-</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashback Clips – Open Source Licenses</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8e8e8; background: #121212; }
+      a { color: #7cb8ff; }
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
+    .meta { color: #666; font-size: 0.9rem; }
+    @media (prefers-color-scheme: dark) { .meta { color: #999; } }
+    ul { padding-left: 1.25rem; }
+    hr { margin: 2.5rem 0; border: none; border-top: 1px solid #ccc; }
+    .lang-tag { font-size: 0.85rem; font-weight: normal; color: #666; }
+  </style>
+</head>
+<body>
 <main>
-  <h1>Flashback Clips · Open Source</h1>
+  <h1>Flashback Clips – Open Source Licenses</h1>
   <section aria-labelledby="ffmpeg">
     <h2 id="ffmpeg">FFmpeg 8.0.1</h2>
     <p>Flashback Clips uses libraries from the FFmpeg project for audio decoding and waveform generation. These libraries are licensed under the GNU Lesser General Public License, version 2.1 or later.</p>
     <p lang="zh-CN">回溯高光使用 FFmpeg 进行音频解码和波形生成。相关库采用 GNU 宽通用公共许可证 2.1 或更高版本。</p>
     <ul>
-      <li><a href="flashbackclips-ffmpeg-sources-1.0.13.zip" download>Flashback Clips 1.0.13 · FFmpeg source and build configuration</a></li>
+      <li><a href="flashbackclips-ffmpeg-sources-1.0.13.zip" download>Download FFmpeg source and build configuration (Flashback Clips 1.0.13)</a></li>
       <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1 license text</a></li>
       <li><a href="https://ffmpeg.org/">FFmpeg project</a></li>
     </ul>
   </section>
+  <section aria-labelledby="lame">
+    <h2 id="lame">LAME 4.0</h2>
+    <p>Flashback Clips uses LAME to encode MP3 audio. LAME is licensed under the GNU Library General Public License, version 2 or later.</p>
+    <p lang="zh-CN">回溯高光使用 LAME 编码 MP3 音频。LAME 采用 GNU 库通用公共许可证第 2 版或更高版本。</p>
+    <ul>
+      <li><a href="flashbackclips-lame-sources-1.0.13.zip" download>Download LAME source and Android build configuration (Flashback Clips 1.0.13)</a></li>
+      <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.0-standalone.html">LGPL 2.0 license text</a></li>
+      <li><a href="https://lame.sourceforge.io/">LAME project</a></li>
+    </ul>
+  </section>
   <p><a href="index.html">Privacy Policy</a></p>
 </main>
+</body>
 </html>
