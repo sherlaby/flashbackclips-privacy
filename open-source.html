@@ -24,6 +24,7 @@
     .meta { color: #666; font-size: 0.9rem; }
     @media (prefers-color-scheme: dark) { .meta { color: #999; } }
     ul { padding-left: 1.25rem; }
+    pre { overflow-x: auto; padding: 0.75rem; border: 1px solid #8888; border-radius: 4px; }
     hr { margin: 2.5rem 0; border: none; border-top: 1px solid #ccc; }
     .lang-tag { font-size: 0.85rem; font-weight: normal; color: #666; }
   </style>
@@ -50,6 +51,32 @@
       <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.0-standalone.html">LGPL 2.0 license text</a></li>
       <li><a href="https://lame.sourceforge.io/">LAME project</a></li>
     </ul>
+  </section>
+  <section aria-labelledby="replace-android-libraries">
+    <h2 id="replace-android-libraries">Rebuild and replace Android libraries</h2>
+    <p>Use a standalone Flashback Clips APK for the app version listed on the source download. The instructions below use <code>arm64-v8a</code>. Build for the ABI used by your APK and supported by your test device.</p>
+    <ol>
+      <li>Unpack the corresponding source ZIP. Follow <code>BUILD-AND-NOTICES.txt</code> to build the modified library with the Android NDK, CMake and Ninja. Keep the original library filenames and exported interfaces.</li>
+      <li>Work on a copy of the APK. Replace <code>lib/arm64-v8a/liblame-lib.so</code> for LAME. For FFmpeg, replace <code>libavutil.so</code>, <code>libswresample.so</code>, <code>libavcodec.so</code> and <code>libavformat.so</code> together in <code>lib/arm64-v8a/</code> and keep the APK's existing <code>libffmpeg-bridge.so</code>. Store the replacement files without ZIP compression. When recreating the archive, preserve the original entry paths and compression methods for the other files, and omit the old signature entries.</li>
+      <li>Save the modified archive as <code>replacement-unsigned.apk</code>. Align it with Android SDK Build Tools, then sign with a key you control and verify the result. Use <code>keytool</code> from the JDK to create a local keystore if needed.</li>
+    </ol>
+    <pre><code>keytool -genkeypair -keystore replacement-test.p12 -storetype PKCS12 -alias replacement-test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Library Replacement Test"
+zipalign -P 16 -f 4 replacement-unsigned.apk replacement-aligned.apk
+apksigner sign --ks replacement-test.p12 --ks-key-alias replacement-test --out replacement.apk replacement-aligned.apk
+apksigner verify --verbose replacement.apk
+zipalign -c -P 16 4 replacement.apk
+adb install replacement.apk</code></pre>
+    <p>Use a spare device or emulator without the official app installed. The modified APK uses your signing key and cannot update the official installation. To check LAME, record and play an MP3 clip. To check FFmpeg, trim an MP3 clip in the audio editor, save it as a new clip and play the result.</p>
+    <div lang="zh-CN">
+      <p>请使用与源码下载项所列应用版本对应的单体 APK。以下以 <code>arm64-v8a</code> 为例，重建时请使用 APK 和测试设备均支持的 ABI。</p>
+      <ol>
+        <li>解压对应的源码 ZIP，按照 <code>BUILD-AND-NOTICES.txt</code> 使用 Android NDK、CMake 和 Ninja 重建修改后的库。保留原库文件名和导出接口。</li>
+        <li>复制一份 APK 进行替换。LAME 替换 <code>lib/arm64-v8a/liblame-lib.so</code>。FFmpeg 在 <code>lib/arm64-v8a/</code> 下成组替换 <code>libavutil.so</code>、<code>libswresample.so</code>、<code>libavcodec.so</code> 和 <code>libavformat.so</code>，保留原 APK 的 <code>libffmpeg-bridge.so</code>。替换的库以不压缩方式写入，重新打包时保留其他文件的归档路径和压缩方式，并去掉旧签名条目。</li>
+        <li>将换库后的归档保存为 <code>replacement-unsigned.apk</code>，按上方命令对齐、用自己的密钥重签、校验并安装。</li>
+      </ol>
+      <p>请在未安装正式版的备用设备或模拟器上验证。自签 APK 无法覆盖正式版。验证 LAME 时，录制一段 MP3 并播放。验证 FFmpeg 时，在音频编辑页裁剪一段 MP3，另存为新片段后播放。</p>
+    </div>
+    <p><a href="https://developer.android.com/tools/zipalign">Android zipalign documentation</a> · <a href="https://developer.android.com/tools/apksigner">Android apksigner documentation</a></p>
   </section>
   <p><a href="index.html">Privacy Policy</a></p>
 </main>
