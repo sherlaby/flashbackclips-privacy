@@ -24,137 +24,369 @@
     .meta { color: #666; font-size: 0.9rem; }
     @media (prefers-color-scheme: dark) { .meta { color: #999; } }
     ul { padding-left: 1.25rem; }
-    hr { margin: 2.5rem 0; border: none; border-top: 1px solid #ccc; }
-    .lang-tag { font-size: 0.85rem; font-weight: normal; color: #666; }
+    .language-picker { margin-bottom: 1rem; }
+    .language-picker label { margin-inline-end: 0.5rem; }
+    .language-picker select { font: inherit; padding: 0.3rem 0.5rem; max-width: 100%; }
   </style>
 </head>
 <body>
+  <div class="language-picker" id="language-picker" hidden>
+    <label for="policy-language">Language</label>
+    <select id="policy-language">
+      <option value="en" lang="en" data-label="Language">English</option>
+      <option value="zh-CN" lang="zh-CN" data-label="语言">简体中文</option>
+      <option value="zh-HK" lang="zh-HK" data-label="語言">繁體中文（香港）</option>
+      <option value="zh-TW" lang="zh-TW" data-label="語言">繁體中文（台灣）</option>
+      <option value="ja" lang="ja" data-label="言語">日本語</option>
+      <option value="ko" lang="ko" data-label="언어">한국어</option>
+      <option value="es" lang="es" data-label="Idioma">Español</option>
+      <option value="pt" lang="pt" data-label="Idioma">Português</option>
+      <option value="id" lang="id" data-label="Bahasa">Bahasa Indonesia</option>
+    </select>
+  </div>
 
-  <h1>Flashback Clips – Privacy Policy</h1>
-  <p class="meta">Last updated: June 25, 2026<br>
-  App name: Flashback Clips<br>
-  Developer contact: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+  <main>
+    <article lang="en" data-policy>
+      <h1>Flashback Clips – Privacy Policy</h1>
+      <p class="meta">Last updated: November 30, 2026<br>
+      App name: Flashback Clips<br>
+      Developer contact: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
 
-  <p>This Privacy Policy describes how Flashback Clips (“the App”, “we”, “us”) handles information when you use our Android application published on Google Play. The App is operated by an individual developer. If you have questions, contact us at the email above.</p>
+      <p>This Privacy Policy describes how Flashback Clips (“the App”, “we”, “us”) handles information when you use our Android application published on Google Play. The App is operated by an individual developer. If you have questions, contact us at the email above.</p>
 
-  <h2>Summary</h2>
-  <ul>
-    <li><strong>Your recordings stay on your device.</strong> Clips you capture with Backtrack (screen and audio) and Internal audio are stored in My Clips (the App’s private library) on your phone. Trial credits, share/export credits, and related usage counters are also stored locally only. We do not operate servers to collect or store your recording files.</li>
-    <li><strong>The App uses the internet</strong> for showing ads (Google AdMob), processing in-app purchases (Google Play Billing), and communicating with Google Play services. Using these features does <strong>not</strong> upload your clip files to us.</li>
-    <li><strong>No user account</strong> is required to use the core features of the App.</li>
-  </ul>
+      <h2>Summary</h2>
+      <ul>
+        <li><strong>Your recordings stay on your device.</strong> Clips you capture with Backtrack (screen and audio) and Internal audio are stored in My Clips (the App’s private library) on your phone. App preferences and similar data are also stored on your device only. We do not operate servers to collect or store your recording files.</li>
+        <li><strong>The App uses the internet</strong> for showing ads (Google AdMob), processing in-app purchases (Google Play Billing), and communicating with Google Play services. Using these features does <strong>not</strong> upload your clip files to us.</li>
+        <li><strong>No user account</strong> is required to use the core features of the App.</li>
+      </ul>
 
-  <h2>Information we process</h2>
+      <h2>Information we process</h2>
 
-  <h3>Content you create (stored locally)</h3>
-  <p>When you use Backtrack or Internal audio, the App saves files to My Clips on your device (private app storage). You may export clips to the system gallery or music library, share them via other apps, or delete them inside the App. We do not receive copies of these files.</p>
+      <h3>Content you create (stored locally)</h3>
+      <p>Recordings, edited clips saved to My Clips, and audio extracted from videos are stored in the App’s private library on your device. You can export clips to the system gallery or music library, share them through other apps, or delete them from My Clips. We do not receive copies of these files.</p>
 
-  <h3>Information processed via third-party services</h3>
-  <p>When you use ads or purchase Pro features, Google may process data according to its own policies, which may include:</p>
-  <ul>
-    <li>Advertising ID or similar device identifiers (AdMob)</li>
-    <li>Purchase and billing records (Google Play)</li>
-    <li>Technical data needed to deliver ads or complete transactions</li>
-  </ul>
-  <p>We do not sell your personal information. For details, see:</p>
-  <ul>
-    <li><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li>
-    <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob &amp; advertising</a></li>
-  </ul>
+      <h3>Information processed via third-party services</h3>
+      <p>When the App loads or displays ads through Google AdMob or handles Pro purchases through Google Play, Google may process information under its own policies, including:</p>
+      <ul>
+        <li>Advertising ID or similar device identifiers, IP address, app interactions, and diagnostic information (AdMob)</li>
+        <li>Purchase and billing records (Google Play)</li>
+      </ul>
+      <p>We do not sell your personal information. For details, see:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob &amp; advertising</a></li>
+      </ul>
 
-  <h2>Permissions and why they are used</h2>
-  <ul>
-    <li><strong>Display over other apps (overlay):</strong> floating controls (including opening My Clips and tool settings) while you use other apps.</li>
-    <li><strong>Screen capture (MediaProjection):</strong> only after you approve the system dialog; used for Backtrack (screen and audio) and for Internal audio (playback capture).</li>
-    <li><strong>Notifications:</strong> foreground service status while backtrack buffering or internal audio recording; actions such as save/stop during backtrack.</li>
-    <li><strong>Record audio:</strong> used for Android playback capture only; the App does not record microphone / ambient voice for internal-audio mode as described in the App.</li>
-    <li><strong>Internet:</strong> load rewarded ads (Google AdMob) and communicate with Google Play for purchases; does not upload your clip files.</li>
-    <li><strong>Vibrate:</strong> optional haptic feedback for actions.</li>
-  </ul>
+      <h2>Permissions and why they are used</h2>
+      <ul>
+        <li><strong>Display over other apps (overlay):</strong> floating controls (including opening My Clips and tool settings) while you use other apps.</li>
+        <li><strong>Screen capture (MediaProjection):</strong> only after you approve the system dialog; used for Backtrack (screen and audio) and for Internal audio (playback capture).</li>
+        <li><strong>Notifications:</strong> foreground service status while backtrack buffering or internal audio recording; actions such as save/stop during backtrack.</li>
+        <li><strong>Record audio:</strong> Backtrack and Internal audio use Android playback capture to capture sound played by the device. Neither mode records through the microphone.</li>
+        <li><strong>Internet:</strong> load rewarded ads (Google AdMob) and communicate with Google Play for purchases; does not upload your clip files.</li>
+        <li><strong>Vibrate:</strong> optional haptic feedback for actions.</li>
+      </ul>
 
-  <h2>How you control your data</h2>
-  <ul>
-    <li>Delete clips in the in-app library.</li>
-    <li>Export or share only when you choose to.</li>
-    <li><strong>Review clips before exporting or sharing.</strong> Recordings may include personal information that was visible on your screen at the time (e.g. photos, chats, receipts, verification codes). Protect your own privacy.</li>
-    <li>Uninstalling the App removes app-private data from your device (subject to Android system behavior).</li>
-    <li>Clearing the App’s storage (e.g. Settings → Apps → Clear data) deletes My Clips and resets locally stored credits; this cannot be undone.</li>
-    <li>Reset advertising ID or opt out of personalized ads in your device Google settings.</li>
-  </ul>
+      <h2>How you control your data</h2>
+      <ul>
+        <li>Delete clips in the in-app library.</li>
+        <li>Export or share only when you choose to.</li>
+        <li><strong>Review clips before exporting or sharing.</strong> Recordings may include personal information that was visible on your screen at the time (e.g. photos, chats, receipts, verification codes). Protect your own privacy.</li>
+        <li>Uninstalling the App removes app-private data from your device (subject to Android system behavior).</li>
+        <li>Deleting a clip from My Clips, clearing app storage, or uninstalling the App does not remove copies already exported to the system gallery or music library, or copies shared through other apps. Manage those copies separately at their destination.</li>
+        <li>Clearing the App’s storage (e.g. Settings → Apps → Clear data) deletes My Clips and clears the App’s other private data; this cannot be undone.</li>
+        <li>Reset advertising ID or opt out of personalized ads in your device Google settings.</li>
+      </ul>
 
-  <h2>Children</h2>
-  <p>The App is not directed at children under 13 (or the minimum age required in your country). We do not knowingly collect personal information from children.</p>
+      <h2>Children</h2>
+      <p>The App is not directed at children under 13 (or the minimum age required in your country). We do not knowingly collect personal information from children.</p>
 
-  <h2>Legal use</h2>
-  <p>You must use the App lawfully and with respect for others’ privacy and copyright. Do not use the App to record others without consent where required by law. You are responsible for what appears on your screen while recording; avoid capturing sensitive personal content you do not intend to keep or share.</p>
+      <h2>Legal use</h2>
+      <p>You must use the App lawfully and with respect for others’ privacy and copyright. Do not use the App to record others without consent where required by law. You are responsible for what appears on your screen while recording; avoid capturing sensitive personal content you do not intend to keep or share.</p>
 
-  <h2>Changes</h2>
-  <p>We may update this policy. The “Last updated” date at the top will change. Continued use after changes means you accept the updated policy.</p>
+      <h2>Changes</h2>
+      <p>We may update this policy. The “Last updated” date at the top will change. Continued use after changes means you accept the updated policy.</p>
 
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+    </article>
 
-  <hr>
+    <article lang="zh-CN" data-policy hidden>
+      <h1>Flashback Clips – 隐私政策</h1>
+      <p class="meta">最后更新：2026年11月30日<br>
+      应用名称：回溯高光 / Flashback Clips<br>
+      开发者联系：<a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
 
-  <h1>Flashback Clips – 隐私政策 <span class="lang-tag">（中文）</span></h1>
-  <p class="meta">最后更新：2026年6月25日<br>
-  应用名称：回溯高光 / Flashback Clips<br>
-  开发者联系：<a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>本政策说明您使用 Flashback Clips（「本应用」）时，开发者如何处理相关信息。本应用由个人开发者运营。如有疑问，请通过上述邮箱联系我们。</p>
 
-  <p>本政策说明您使用 Flashback Clips（「本应用」）时，开发者如何处理相关信息。本应用由个人开发者运营。如有疑问，请通过上述邮箱联系我们。</p>
+      <h2>概要</h2>
+      <ul>
+        <li><strong>您的录制内容保存在本机。</strong> 回溯录屏、内录音频等片段保存在「我的片段」（应用私有库）中；应用偏好等数据亦仅保存在本机。我们不会通过自有服务器收集或存储您的录制文件。</li>
+        <li><strong>本应用会使用网络</strong>，用于展示广告（Google AdMob）、应用内购买（Google Play 结算）及与 Google Play 服务通信。上述用途<strong>不会</strong>将您的片段文件上传给我们。</li>
+        <li>使用核心功能<strong>无需注册账号</strong>。</li>
+      </ul>
 
-  <h2>概要</h2>
-  <ul>
-    <li><strong>您的录制内容保存在本机。</strong> 回溯录屏、内录音频等片段保存在「我的片段」（应用私有库）中；试用额度、分享/导出额度等相关计数亦仅保存在本机。我们不会通过自有服务器收集或存储您的录制文件。</li>
-    <li><strong>本应用会使用网络</strong>，用于展示广告（Google AdMob）、应用内购买（Google Play 结算）及与 Google Play 服务通信。上述用途<strong>不会</strong>将您的片段文件上传给我们。</li>
-    <li>使用核心功能<strong>无需注册账号</strong>。</li>
-  </ul>
+      <h2>我们处理的信息</h2>
 
-  <h2>我们处理的信息</h2>
+      <h3>您创建的内容（本地存储）</h3>
+      <p>录制的片段、保存到「我的片段」的编辑成品，以及从视频提取的音频，都保存在设备的应用私有库中。您可自行导出到系统相册或音乐库、通过其他应用分享，或在「我的片段」中删除。我们不会收到这些文件的副本。</p>
 
-  <h3>您创建的内容（本地存储）</h3>
-  <p>使用回溯录屏或内录音频时，文件保存在设备上（应用私有存储）。您可自行导出到系统相册/音乐库、通过其他应用分享，或在应用内删除。我们不会收到这些文件的副本。</p>
+      <h3>通过第三方服务处理的信息</h3>
+      <p>本应用通过 Google AdMob 加载或展示广告，或通过 Google Play 处理 Pro 购买时，Google 可能按其隐私政策处理以下信息：</p>
+      <ul>
+        <li>广告 ID 或类似设备标识、IP 地址、应用互动及诊断信息（AdMob）</li>
+        <li>购买与账单记录（Google Play）</li>
+      </ul>
+      <p>我们不会出售您的个人信息。详见 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>及 <a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob 广告说明</a>。</p>
 
-  <h3>通过第三方服务处理的信息</h3>
-  <p>当您观看广告或购买 Pro 功能时，Google 可能按其隐私政策处理数据，例如：</p>
-  <ul>
-    <li>广告 ID 或类似设备标识（AdMob）</li>
-    <li>购买与账单记录（Google Play）</li>
-    <li>提供广告或完成交易所需的技术数据</li>
-  </ul>
-  <p>我们不会出售您的个人信息。详见 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a> 及 AdMob 相关说明。</p>
+      <h2>权限及用途</h2>
+      <ul>
+        <li><strong>悬浮窗/显示在其他应用上层：</strong> 在其他应用上方显示录制控件（含打开「我的片段」、设置等）。</li>
+        <li><strong>录屏（MediaProjection）：</strong> 仅在您同意系统对话框后使用；用于回溯录屏（画面与声音）及内录音频（播放捕获）。</li>
+        <li><strong>通知：</strong> 回溯缓存或内录运行期间的前台服务提示；回溯时通知栏保存/停止等操作。</li>
+        <li><strong>录音权限：</strong> 回溯录屏和内录音频都通过 Android 播放捕获获取设备播放的声音，两种模式均不通过麦克风录音。</li>
+        <li><strong>网络：</strong> 加载激励广告（Google AdMob）及与 Google Play 通信以处理购买；不会上传您的片段文件。</li>
+        <li><strong>震动：</strong> 操作反馈。</li>
+      </ul>
 
-  <h2>权限及用途</h2>
-  <ul>
-    <li><strong>悬浮窗/显示在其他应用上层：</strong> 在其他应用上方显示录制控件（含打开「我的片段」、设置等）。</li>
-    <li><strong>录屏（MediaProjection）：</strong> 仅在您同意系统对话框后使用；用于回溯录屏（画面与声音）及内录音频（播放捕获）。</li>
-    <li><strong>通知：</strong> 回溯缓存或内录运行期间的前台服务提示；回溯时通知栏保存/停止等操作。</li>
-    <li><strong>录音权限：</strong> 用于系统「播放捕获」，内录音频不采集麦克风/环境人声（以应用内说明为准）。</li>
-    <li><strong>网络：</strong> 加载激励广告（Google AdMob）及与 Google Play 通信以处理购买；不会上传您的片段文件。</li>
-    <li><strong>震动：</strong> 操作反馈。</li>
-  </ul>
+      <h2>您如何管理数据</h2>
+      <ul>
+        <li>在应用「我的片段」中删除条目。</li>
+        <li>仅在您主动操作时导出或分享。</li>
+        <li><strong>导出或分享前请自行检查片段。</strong> 录制内容可能包含您屏幕上当时可见的个人信息（如照片、聊天、账单、验证码等），请注意保护自己的隐私。</li>
+        <li>卸载应用将清除应用私有数据（以 Android 系统行为为准）。</li>
+        <li>从「我的片段」删除片段、清除应用数据或卸载应用，都不会删除先前导出至系统相册或音乐库的副本，也不会撤回通过其他应用分享的副本。请在相应位置另行管理。</li>
+        <li>在系统设置中「清除应用数据/存储空间」将删除「我的片段」并清除应用的其他私有数据，且无法恢复。</li>
+        <li>可在系统 Google 设置中重置广告 ID 或关闭个性化广告。</li>
+      </ul>
 
-  <h2>您如何管理数据</h2>
-  <ul>
-    <li>在应用「我的片段」中删除条目。</li>
-    <li>仅在您主动操作时导出或分享。</li>
-    <li><strong>导出或分享前请自行检查片段。</strong> 录制内容可能包含您屏幕上当时可见的个人信息（如照片、聊天、账单、验证码等），请注意保护自己的隐私。</li>
-    <li>卸载应用将清除应用私有数据（以 Android 系统行为为准）。</li>
-    <li>在系统设置中「清除应用数据/存储空间」将删除「我的片段」并重置本机已获得的各类额度，且无法恢复。</li>
-    <li>可在系统 Google 设置中重置广告 ID 或关闭个性化广告。</li>
-  </ul>
+      <h2>儿童</h2>
+      <p>本应用不面向 13 岁以下儿童（或您所在司法辖区规定的最低年龄）。我们不会故意收集儿童个人信息。</p>
 
-  <h2>儿童</h2>
-  <p>本应用不面向 13 岁以下儿童（或您所在司法辖区规定的最低年龄）。我们不会故意收集儿童个人信息。</p>
+      <h2>合法使用</h2>
+      <p>请依法使用本应用，尊重他人隐私与著作权。在法律要求征得同意的情况下，请勿未经授权录制他人。录制时屏幕上显示的内容可能被一并保存，请避免录入您无意保留或分享的敏感个人信息。</p>
 
-  <h2>合法使用</h2>
-  <p>请依法使用本应用，尊重他人隐私与著作权。在法律要求征得同意的情况下，请勿未经授权录制他人。录制时屏幕上显示的内容可能被一并保存，请避免录入您无意保留或分享的敏感个人信息。</p>
+      <h2>政策变更</h2>
+      <p>我们可能更新本政策，并修改文首「最后更新」日期。变更后继续使用即视为接受更新后的政策。</p>
 
-  <h2>政策变更</h2>
-  <p>我们可能更新本政策，并修改文首「最后更新」日期。变更后继续使用即视为接受更新后的政策。</p>
+      <h2>联系我们</h2>
+      <p>邮箱：<a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+    </article>
 
-  <h2>联系我们</h2>
-  <p>邮箱：<a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+    <article lang="zh-HK" data-policy hidden>
+      <h1>Flashback Clips – 私隱政策</h1>
+      <p class="meta">最後更新：2026年11月30日<br>
+      開發者聯絡: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>本政策說明由個人開發者營運的 Flashback Clips Android 應用程式如何處理資訊。使用核心功能毋須註冊帳戶。</p>
+      <h2>本機儲存</h2>
+      <p>回溯錄屏、內錄音訊、儲存至「我的片段」的編輯成品及從影片擷取的音訊，均存放於裝置的應用程式私人資料庫。應用程式設定亦保存在本機。我們不會透過自有伺服器收集錄製檔案，也不會收到您匯出或分享的副本。</p>
+      <h2>第三方服務</h2>
+      <p>本應用程式透過 Google AdMob 載入或顯示廣告，並透過 Google Play 處理 Pro 購買及與 Google Play 服務通訊。Google 可能依其政策處理廣告 ID 或類似裝置識別碼、IP 位址、應用程式互動及診斷資訊，以及購買和帳單紀錄。這些服務不會把片段檔案上傳給我們。我們不會出售您的個人資料。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google 私隱政策</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob 廣告說明</a></li>
+      </ul>
+      <h2>權限及用途</h2>
+      <p>懸浮窗在其他應用程式上方顯示錄製控制、資料庫和設定入口。經您在 Android 系統對話框授權後，MediaProjection 用於回溯錄屏及內錄。兩種模式都透過 Android 播放擷取取得裝置播放的聲音，均不使用咪高峰錄音。通知會顯示前台服務狀態，並在回溯時提供儲存和停止操作。網絡用於廣告與購買，震動用於操作回饋。</p>
+      <h2>保留、刪除和分享</h2>
+      <p>您可在「我的片段」刪除片段，或自行選擇匯出至系統相簿或音樂庫，或經其他應用程式分享。分享前請檢查畫面是否含照片、對話、帳單或驗證碼等個人資料。清除應用程式資料或卸載會移除本機私人資料（依 Android 系統行為）。先前匯出或分享的副本須在相應位置另行管理。您可在裝置的 Google 設定管理廣告 ID 和個人化廣告。</p>
+      <h2>兒童</h2>
+      <p>本應用程式不面向 13 歲以下兒童，或低於當地適用最低年齡的兒童。我們不會故意收集兒童個人資料。</p>
+      <h2>合法使用</h2>
+      <p>請依法使用，尊重他人私隱及版權。依法須取得同意時，請先取得同意再錄製。</p>
+      <h2>政策變更</h2>
+      <p>政策變更時會更新上述日期。變更後繼續使用即表示接受更新後的政策。</p>
+    </article>
 
+    <article lang="zh-TW" data-policy hidden>
+      <h1>Flashback Clips – 隱私政策</h1>
+      <p class="meta">最後更新：2026年11月30日<br>
+      開發者聯絡: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>本政策說明由個人開發者營運的 Flashback Clips Android 應用程式如何處理資訊。使用核心功能無須註冊帳戶。</p>
+      <h2>本機儲存</h2>
+      <p>回溯錄影、內錄音訊、儲存至「我的片段」的編輯成品及從影片擷取的音訊，均存放於裝置的應用程式私有媒體庫。應用程式設定亦保存在本機。我們不會透過自有伺服器收集錄製檔案，也不會收到您匯出或分享的副本。</p>
+      <h2>第三方服務</h2>
+      <p>本應用程式透過 Google AdMob 載入或顯示廣告，並透過 Google Play 處理 Pro 購買及與 Google Play 服務通訊。Google 可能依其政策處理廣告 ID 或類似裝置識別碼、IP 位址、應用程式互動及診斷資訊，以及購買和帳務紀錄。這些服務不會把片段檔案上傳給我們。我們不會出售您的個人資料。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google 隱私政策</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob 廣告說明</a></li>
+      </ul>
+      <h2>權限及用途</h2>
+      <p>懸浮窗在其他應用程式上方顯示錄製控制、資料庫和設定入口。經您在 Android 系統對話框授權後，MediaProjection 用於回溯錄影及內錄。兩種模式都透過 Android 播放擷取取得裝置播放的聲音，均不使用麥克風錄音。通知會顯示前景服務狀態，並在回溯時提供儲存和停止操作。網絡用於廣告與購買，震動用於操作回饋。</p>
+      <h2>保留、刪除和分享</h2>
+      <p>您可在「我的片段」刪除片段，或自行選擇匯出至系統相簿或音樂庫，或經其他應用程式分享。分享前請檢查畫面是否含照片、對話、帳單或驗證碼等個人資料。清除應用程式資料或解除安裝會移除本機私有資料（依 Android 系統行為）。先前匯出或分享的副本須在相應位置另行管理。您可在裝置的 Google 設定管理廣告 ID 和個人化廣告。</p>
+      <h2>兒童</h2>
+      <p>本應用程式不面向 13 歲以下兒童，或低於當地適用最低年齡的兒童。我們不會故意收集兒童個人資料。</p>
+      <h2>合法使用</h2>
+      <p>請依法使用，尊重他人隱私及版權。依法須取得同意時，請先取得同意再錄製。</p>
+      <h2>政策變更</h2>
+      <p>政策變更時會更新上述日期。變更後繼續使用即表示接受更新後的政策。</p>
+    </article>
+
+    <article lang="ja" data-policy hidden>
+      <h1>Flashback Clips – プライバシーポリシー</h1>
+      <p class="meta">最終更新日：2026年11月30日<br>
+      開発者へのお問い合わせ: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>本ポリシーは、個人開発者が運営する Android アプリ Flashback Clips における情報の取り扱いを説明します。主な機能はアカウント登録なしで利用できます。</p>
+      <h2>端末に保存されるコンテンツ</h2>
+      <p>画面録画や内部音声の録音、マイクリップに保存した編集済みクリップ、動画から抽出した音声は、端末内のアプリ専用ライブラリに保存されます。設定も端末に保存されます。当方は録画・録音ファイルを収集・保存する独自サーバーを運営しておらず、書き出しや共有を行ったファイルのコピーも受け取りません。</p>
+      <h2>第三者サービス</h2>
+      <p>アプリは Google AdMob で広告を読み込み・表示し、Google Play で Pro の購入処理やサービスとの通信を行います。Google は同社のポリシーに従い、広告 ID などの端末識別子、IP アドレス、アプリの利用状況、診断情報、購入・請求記録を処理する場合があります。これらのサービスから当方にクリップファイルが送られることはありません。当方は個人情報を販売しません。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google プライバシーポリシー</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob と広告</a></li>
+      </ul>
+      <h2>権限と利用目的</h2>
+      <p>オーバーレイは、他のアプリの上に録画操作やマイクリップ、設定への入口を表示するために使います。MediaProjection は Android のシステムダイアログで許可した後に、画面録画と内部音声の取得に使います。どちらも端末で再生された音声を取得し、マイクは使用しません。通知はフォアグラウンドサービスの状態を示し、画面の一時録画中に保存や停止を行えます。通信は広告と購入に、バイブレーションは操作のフィードバックに使います。</p>
+      <h2>保存・削除・共有</h2>
+      <p>マイクリップから削除するほか、端末のギャラリーや音楽ライブラリに書き出したり、他のアプリで共有したりできます。書き出しや共有の前に、写真、会話、請求書、認証コードなどの個人情報が含まれていないか確認してください。アプリのデータ消去やアンインストールにより、Android の動作に従ってアプリの専用データが削除されます。書き出しや共有済みのコピーは、保存先や共有先で個別に管理してください。端末の Google 設定で広告 ID や広告のパーソナライズを管理できます。</p>
+      <h2>子どもの利用</h2>
+      <p>本アプリは 13 歳未満、または適用される最低年齢未満の子どもを対象としていません。当方は子どもの個人情報を意図的に収集しません。</p>
+      <h2>適法な利用</h2>
+      <p>法律を守り、他者のプライバシーと著作権を尊重してください。法令で同意が必要な場合は、録画・録音の前に同意を得てください。</p>
+      <h2>ポリシーの変更</h2>
+      <p>本ポリシーを変更したときは上記の日付を更新します。変更後もアプリを使い続けると、更新後のポリシーに同意したものとみなされます。</p>
+    </article>
+
+    <article lang="ko" data-policy hidden>
+      <h1>Flashback Clips – 개인정보 처리방침</h1>
+      <p class="meta">최종 업데이트: 2026년 11월 30일<br>
+      개발자 연락처: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>이 방침은 개인 개발자가 운영하는 Android 앱 Flashback Clips가 정보를 처리하는 방식을 설명합니다. 주요 기능을 사용하기 위해 계정을 만들 필요가 없습니다.</p>
+      <h2>기기에 저장되는 콘텐츠</h2>
+      <p>화면 및 내부 오디오 녹화물, 내 클립에 저장한 편집 결과물, 동영상에서 추출한 오디오는 기기의 앱 전용 라이브러리에 저장됩니다. 앱 설정도 기기에 보관됩니다. 개발자는 녹화 파일을 수집하거나 저장하는 자체 서버를 운영하지 않으며, 내보내거나 공유한 파일의 사본을 받지 않습니다.</p>
+      <h2>제3자 서비스</h2>
+      <p>앱은 Google AdMob을 통해 광고를 불러오거나 표시하고, Google Play를 통해 Pro 구매를 처리하고 관련 서비스와 통신합니다. Google은 자체 정책에 따라 광고 ID와 유사한 기기 식별자, IP 주소, 앱 상호작용, 진단 정보, 구매 및 결제 기록을 처리할 수 있습니다. 이러한 서비스를 통해 클립 파일이 개발자에게 전송되지 않습니다. 개발자는 개인정보를 판매하지 않습니다.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob 및 광고 안내</a></li>
+      </ul>
+      <h2>권한과 사용 목적</h2>
+      <p>다른 앱 위에 표시하는 권한은 녹화 조작 버튼과 내 클립 및 설정 진입점을 표시하는 데 사용됩니다. Android 시스템 대화상자에서 허용한 후에만 MediaProjection으로 화면이나 내부 오디오를 캡처합니다. 두 모드는 기기에서 재생되는 소리를 캡처하며 마이크를 사용하지 않습니다. 알림은 포그라운드 서비스 상태를 알리고 화면 버퍼링 중 저장과 중지 기능을 제공합니다. 인터넷은 광고와 구매에, 진동은 조작 피드백에 사용됩니다.</p>
+      <h2>보관, 삭제 및 공유</h2>
+      <p>내 클립에서 클립을 삭제하거나 시스템 갤러리 또는 음악 라이브러리로 내보내거나 다른 앱으로 공유할 수 있습니다. 내보내거나 공유하기 전에 사진, 대화, 청구서, 인증 코드 등 개인정보가 있는지 확인하세요. 앱 데이터를 지우거나 앱을 제거하면 Android 동작에 따라 앱 전용 데이터가 삭제됩니다. 이미 내보내거나 공유한 사본은 해당 저장 위치나 공유 대상에서 별도로 관리하세요. 기기의 Google 설정에서 광고 ID와 맞춤 광고를 관리할 수 있습니다.</p>
+      <h2>아동</h2>
+      <p>앱은 만 13세 또는 거주 국가의 적용 최저 연령 미만인 아동을 대상으로 하지 않습니다. 개발자는 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+      <h2>적법한 사용</h2>
+      <p>법률을 준수하고 타인의 사생활과 저작권을 존중하세요. 법적으로 동의가 필요한 경우 녹화나 녹음 전에 동의를 받으세요.</p>
+      <h2>방침 변경</h2>
+      <p>방침이 바뀌면 위의 날짜를 갱신합니다. 변경 후 앱을 계속 사용하면 갱신된 방침에 동의한 것으로 간주합니다.</p>
+    </article>
+
+    <article lang="es" data-policy hidden>
+      <h1>Flashback Clips – Política de privacidad</h1>
+      <p class="meta">Última actualización: 30 de noviembre de 2026<br>
+      Contacto del desarrollador: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>Esta política explica cómo Flashback Clips, una aplicación para Android operada por un desarrollador independiente, trata la información. Las funciones principales no requieren una cuenta.</p>
+      <h2>Contenido almacenado en el dispositivo</h2>
+      <p>Las grabaciones de pantalla y de audio interno, los clips editados guardados en Mis clips y el audio extraído de vídeos se guardan en la biblioteca privada de la aplicación. Los ajustes también se guardan en el dispositivo. No usamos servidores propios para recopilar o almacenar las grabaciones ni recibimos copias de los archivos exportados o compartidos.</p>
+      <h2>Servicios de terceros</h2>
+      <p>La aplicación usa Google AdMob para cargar o mostrar anuncios y Google Play para procesar compras Pro y comunicarse con sus servicios. Google puede tratar, conforme a sus políticas, el ID de publicidad u otros identificadores del dispositivo, la dirección IP, las interacciones con la aplicación, datos de diagnóstico y registros de compra y facturación. Estos servicios no nos envían tus archivos de clips. No vendemos tu información personal.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidad de Google</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob y publicidad</a></li>
+      </ul>
+      <h2>Permisos y su finalidad</h2>
+      <p>La superposición muestra los controles de grabación y da acceso a Mis clips y a los ajustes sobre otras aplicaciones. MediaProjection se usa para grabar la pantalla y capturar el audio interno tras la autorización en el diálogo de Android. Ambos modos capturan el audio que reproduce el dispositivo, sin usar el micrófono. Las notificaciones indican el estado del servicio en primer plano y permiten guardar o detener la grabación de pantalla en búfer. Internet se usa para anuncios y compras. La vibración ofrece respuesta táctil.</p>
+      <h2>Conservación, eliminación y uso compartido</h2>
+      <p>Puedes eliminar clips en Mis clips, exportarlos a la galería o biblioteca de música del sistema o compartirlos con otras aplicaciones. Antes de exportar o compartir, comprueba si contienen datos personales como fotos, conversaciones, facturas o códigos de verificación. Borrar los datos de la aplicación o desinstalarla elimina sus datos privados según el funcionamiento de Android. Gestiona por separado las copias exportadas o compartidas en su destino. Puedes gestionar el ID de publicidad y la personalización de anuncios en los ajustes de Google del dispositivo.</p>
+      <h2>Menores</h2>
+      <p>La aplicación no está dirigida a menores de 13 años o de la edad mínima aplicable en tu país. No recopilamos deliberadamente información personal de menores.</p>
+      <h2>Uso legal</h2>
+      <p>Usa la aplicación de forma legal y respeta la privacidad y los derechos de autor. Obtén el consentimiento antes de grabar cuando la ley lo exija.</p>
+      <h2>Cambios en esta política</h2>
+      <p>Cuando actualicemos esta política, cambiaremos la fecha indicada arriba. Si sigues usando la aplicación tras un cambio, aceptas la política actualizada.</p>
+    </article>
+
+    <article lang="pt" data-policy hidden>
+      <h1>Flashback Clips – Política de privacidade</h1>
+      <p class="meta">Última atualização: 30 de novembro de 2026<br>
+      Contato do desenvolvedor: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>Esta política explica como o Flashback Clips, um aplicativo Android mantido por um desenvolvedor independente, trata informações. Os recursos principais não exigem uma conta.</p>
+      <h2>Conteúdo armazenado no dispositivo</h2>
+      <p>As gravações de tela e de áudio interno, os clipes editados salvos em Meus clipes e o áudio extraído de vídeos ficam na biblioteca privada do aplicativo. As preferências também ficam no dispositivo. Não usamos servidores próprios para coletar ou armazenar gravações e não recebemos cópias de arquivos exportados ou compartilhados.</p>
+      <h2>Serviços de terceiros</h2>
+      <p>O aplicativo usa o Google AdMob para carregar ou exibir anúncios e o Google Play para processar compras Pro e se comunicar com seus serviços. Segundo suas políticas, o Google pode tratar o ID de publicidade ou identificadores semelhantes, endereço IP, interações com o aplicativo, informações de diagnóstico e registros de compra e cobrança. Esses serviços não enviam seus clipes para nós. Não vendemos suas informações pessoais.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob e publicidade</a></li>
+      </ul>
+      <h2>Permissões e finalidades</h2>
+      <p>A sobreposição exibe controles de gravação e acesso a Meus clipes e às configurações sobre outros aplicativos. A MediaProjection só é usada após a autorização na caixa de diálogo do Android para gravação de tela e captura de áudio interno. Os dois modos capturam o áudio reproduzido pelo dispositivo, sem usar o microfone. As notificações mostram o estado do serviço em primeiro plano e permitem salvar ou parar durante a gravação de tela em buffer. A internet é usada para anúncios e compras. A vibração oferece resposta tátil.</p>
+      <h2>Retenção, exclusão e compartilhamento</h2>
+      <p>Você pode excluir clipes em Meus clipes, exportá-los para a galeria ou biblioteca de música do sistema ou compartilhá-los com outros aplicativos. Antes de exportar ou compartilhar, verifique se há dados pessoais, como fotos, conversas, faturas ou códigos de verificação. Limpar os dados do aplicativo ou desinstalá-lo remove os dados privados conforme o funcionamento do Android. Gerencie separadamente as cópias exportadas ou compartilhadas em seus destinos. O ID de publicidade e a personalização de anúncios podem ser gerenciados nas configurações do Google no dispositivo.</p>
+      <h2>Crianças</h2>
+      <p>O aplicativo não é destinado a menores de 13 anos ou da idade mínima aplicável no seu país. Não coletamos deliberadamente informações pessoais de crianças.</p>
+      <h2>Uso legal</h2>
+      <p>Use o aplicativo de forma legal, respeitando a privacidade e os direitos autorais. Obtenha o consentimento antes de gravar quando exigido por lei.</p>
+      <h2>Alterações nesta política</h2>
+      <p>Quando atualizarmos a política, alteraremos a data acima. Continuar a usar o aplicativo após uma alteração implica aceitar a política atualizada.</p>
+    </article>
+
+    <article lang="id" data-policy hidden>
+      <h1>Flashback Clips – Kebijakan Privasi</h1>
+      <p class="meta">Terakhir diperbarui: 30 November 2026<br>
+      Kontak pengembang: <a href="mailto:sherlaby2dd@gmail.com">sherlaby2dd@gmail.com</a></p>
+      <p>Kebijakan ini menjelaskan cara Flashback Clips, aplikasi Android yang dikelola pengembang perorangan, memproses informasi. Fitur utama tidak memerlukan akun.</p>
+      <h2>Konten yang disimpan di perangkat</h2>
+      <p>Rekaman layar dan audio internal, klip hasil edit yang disimpan di Klip Saya, serta audio yang diekstrak dari video disimpan di pustaka pribadi aplikasi. Preferensi juga disimpan di perangkat. Kami tidak menggunakan server sendiri untuk mengumpulkan atau menyimpan rekaman dan tidak menerima salinan file yang diekspor atau dibagikan.</p>
+      <h2>Layanan pihak ketiga</h2>
+      <p>Aplikasi menggunakan Google AdMob untuk memuat atau menampilkan iklan dan Google Play untuk memproses pembelian Pro serta berkomunikasi dengan layanannya. Google dapat memproses ID iklan atau pengenal perangkat serupa, alamat IP, interaksi dengan aplikasi, informasi diagnostik, serta catatan pembelian dan penagihan sesuai kebijakannya. Layanan ini tidak mengirimkan file klip kepada kami. Kami tidak menjual informasi pribadi Anda.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Kebijakan Privasi Google</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob dan iklan</a></li>
+      </ul>
+      <h2>Izin dan kegunaannya</h2>
+      <p>Izin tampil di atas aplikasi lain digunakan untuk menampilkan kontrol rekaman serta akses ke Klip Saya dan pengaturan. MediaProjection digunakan untuk perekaman layar dan audio internal setelah Anda memberi izin di dialog Android. Kedua mode menangkap suara yang diputar di perangkat tanpa menggunakan mikrofon. Notifikasi menampilkan status layanan latar depan dan menyediakan tindakan simpan atau hentikan saat perekaman layar dengan buffer aktif. Internet digunakan untuk iklan dan pembelian. Getaran memberikan umpan balik sentuhan.</p>
+      <h2>Penyimpanan, penghapusan, dan berbagi</h2>
+      <p>Anda dapat menghapus klip di Klip Saya, mengekspor ke galeri atau pustaka musik, atau membagikannya melalui aplikasi lain. Sebelum mengekspor atau berbagi, periksa apakah klip berisi informasi pribadi seperti foto, percakapan, tagihan, atau kode verifikasi. Menghapus data aplikasi atau mencopot pemasangan akan menghapus data pribadi aplikasi sesuai perilaku Android. Kelola salinan yang sudah diekspor atau dibagikan secara terpisah di tempat tujuannya. Anda dapat mengelola ID iklan dan personalisasi iklan di pengaturan Google pada perangkat.</p>
+      <h2>Anak-anak</h2>
+      <p>Aplikasi ini tidak ditujukan untuk anak berusia di bawah 13 tahun atau di bawah batas usia minimum yang berlaku di negara Anda. Kami tidak dengan sengaja mengumpulkan informasi pribadi anak-anak.</p>
+      <h2>Penggunaan yang sah</h2>
+      <p>Gunakan aplikasi sesuai hukum dan hormati privasi serta hak cipta orang lain. Dapatkan persetujuan sebelum merekam jika diwajibkan oleh hukum.</p>
+      <h2>Perubahan kebijakan</h2>
+      <p>Jika kebijakan diperbarui, tanggal di atas juga akan diperbarui. Penggunaan aplikasi setelah perubahan berarti Anda menerima kebijakan terbaru.</p>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const picker = document.getElementById("language-picker");
+      const select = document.getElementById("policy-language");
+      const label = picker.querySelector("label");
+      const policies = new Map(Array.from(document.querySelectorAll("[data-policy]"),
+        policy => [policy.lang, policy]));
+      const storageKey = "flashback-clips-privacy-language";
+
+      function showPolicy(language) {
+        const active = policies.get(language) || policies.get("en");
+        for (const policy of policies.values()) {
+          policy.hidden = policy !== active;
+        }
+        document.documentElement.lang = active.lang;
+        document.title = active.querySelector("h1").textContent;
+        select.value = active.lang;
+        label.textContent = select.selectedOptions[0].dataset.label;
+      }
+
+      let savedLanguage = "en";
+      try {
+        savedLanguage = localStorage.getItem(storageKey) || "en";
+      } catch {
+        // Language switching still works without browser storage.
+      }
+      showPolicy(savedLanguage);
+      picker.hidden = false;
+
+      select.addEventListener("change", () => {
+        showPolicy(select.value);
+        try {
+          localStorage.setItem(storageKey, select.value);
+        } catch {
+          // The current selection remains active for this page.
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
