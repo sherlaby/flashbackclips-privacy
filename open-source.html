@@ -25,40 +25,53 @@
     @media (prefers-color-scheme: dark) { .meta { color: #999; } }
     ul { padding-left: 1.25rem; }
     pre { overflow-x: auto; padding: 0.75rem; border: 1px solid #8888; border-radius: 4px; }
-    hr { margin: 2.5rem 0; border: none; border-top: 1px solid #ccc; }
-    .lang-tag { font-size: 0.85rem; font-weight: normal; color: #666; }
+    .language-picker { margin-bottom: 1rem; }
+    .language-picker label { margin-inline-end: 0.5rem; }
+    .language-picker select { font: inherit; padding: 0.3rem 0.5rem; max-width: 100%; }
   </style>
 </head>
 <body>
+<div class="language-picker" id="language-picker" hidden>
+  <label for="page-language">Language</label>
+  <select id="page-language">
+    <option value="en" lang="en" data-label="Language">English</option>
+    <option value="zh-CN" lang="zh-CN" data-label="语言">简体中文</option>
+    <option value="zh-HK" lang="zh-HK" data-label="語言">繁體中文（香港）</option>
+    <option value="zh-TW" lang="zh-TW" data-label="語言">繁體中文（台灣）</option>
+    <option value="ja" lang="ja" data-label="言語">日本語</option>
+    <option value="ko" lang="ko" data-label="언어">한국어</option>
+    <option value="es" lang="es" data-label="Idioma">Español</option>
+    <option value="pt" lang="pt" data-label="Idioma">Português</option>
+    <option value="id" lang="id" data-label="Bahasa">Bahasa Indonesia</option>
+  </select>
+</div>
 <main>
-  <h1>Flashback Clips – Open Source Licenses</h1>
+  <h1>Flashback Clips – <span data-text="title">Open Source Licenses</span></h1>
   <section aria-labelledby="ffmpeg">
     <h2 id="ffmpeg">FFmpeg 8.0.1</h2>
-    <p>Flashback Clips uses libraries from the FFmpeg project for audio decoding and waveform generation. These libraries are licensed under the GNU Lesser General Public License, version 2.1 or later.</p>
-    <p lang="zh-CN">回溯高光使用 FFmpeg 进行音频解码和波形生成。相关库采用 GNU 宽通用公共许可证 2.1 或更高版本。</p>
+    <p data-text="ffmpegUse">Flashback Clips uses libraries from the FFmpeg project for audio decoding and waveform generation. These libraries are licensed under the GNU Lesser General Public License, version 2.1 or later.</p>
     <ul>
-      <li><a href="flashbackclips-ffmpeg-sources-1.0.13.zip" download>Download FFmpeg source and build configuration (Flashback Clips 1.0.13)</a></li>
-      <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1 license text</a></li>
-      <li><a href="https://ffmpeg.org/">FFmpeg project</a></li>
+      <li><a href="flashbackclips-ffmpeg-sources-1.0.13.zip" download><span data-text="ffmpegDownload">Download FFmpeg source and build configuration</span> (Flashback Clips 1.0.13)</a></li>
+      <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" data-text="ffmpegLicense">LGPL 2.1 license text</a></li>
+      <li><a href="https://ffmpeg.org/" data-text="ffmpegProject">FFmpeg project</a></li>
     </ul>
   </section>
   <section aria-labelledby="lame">
     <h2 id="lame">LAME 4.0</h2>
-    <p>Flashback Clips uses LAME to encode MP3 audio. LAME is licensed under the GNU Library General Public License, version 2 or later.</p>
-    <p lang="zh-CN">回溯高光使用 LAME 编码 MP3 音频。LAME 采用 GNU 库通用公共许可证第 2 版或更高版本。</p>
+    <p data-text="lameUse">Flashback Clips uses LAME to encode MP3 audio. LAME is licensed under the GNU Library General Public License, version 2 or later.</p>
     <ul>
-      <li><a href="flashbackclips-lame-sources-1.0.13.zip" download>Download LAME source and Android build configuration (Flashback Clips 1.0.13)</a></li>
-      <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.0-standalone.html">LGPL 2.0 license text</a></li>
-      <li><a href="https://lame.sourceforge.io/">LAME project</a></li>
+      <li><a href="flashbackclips-lame-sources-1.0.13.zip" download><span data-text="lameDownload">Download LAME source and Android build configuration</span> (Flashback Clips 1.0.13)</a></li>
+      <li><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.0-standalone.html" data-text="lameLicense">LGPL 2.0 license text</a></li>
+      <li><a href="https://lame.sourceforge.io/" data-text="lameProject">LAME project</a></li>
     </ul>
   </section>
   <section aria-labelledby="replace-android-libraries">
-    <h2 id="replace-android-libraries">Rebuild and replace Android libraries</h2>
-    <p>Use a standalone Flashback Clips APK for the app version listed on the source download. The instructions below use <code>arm64-v8a</code>. Build for the ABI used by your APK and supported by your test device.</p>
+    <h2 id="replace-android-libraries" data-text="verification">Rebuild and replace Android libraries</h2>
+    <p data-text="verificationIntro">Use a standalone Flashback Clips APK for the app version listed on the source download. The instructions below use arm64-v8a. Build for the ABI used by your APK and supported by your test device.</p>
     <ol>
-      <li>Unpack the corresponding source ZIP. Follow <code>BUILD-AND-NOTICES.txt</code> to build the modified library with the Android NDK, CMake and Ninja. Keep the original library filenames and exported interfaces.</li>
-      <li>Work on a copy of the APK. Replace <code>lib/arm64-v8a/liblame-lib.so</code> for LAME. For FFmpeg, replace <code>libavutil.so</code>, <code>libswresample.so</code>, <code>libavcodec.so</code> and <code>libavformat.so</code> together in <code>lib/arm64-v8a/</code> and keep the APK's existing <code>libffmpeg-bridge.so</code>. Store the replacement files without ZIP compression. When recreating the archive, preserve the original entry paths and compression methods for the other files, and omit the old signature entries.</li>
-      <li>Save the modified archive as <code>replacement-unsigned.apk</code>. Align it with Android SDK Build Tools, then sign with a key you control and verify the result. Use <code>keytool</code> from the JDK to create a local keystore if needed.</li>
+      <li data-text="unpackSource">Unpack the corresponding source ZIP. Follow BUILD-AND-NOTICES.txt to build the modified library with the Android NDK, CMake and Ninja. Keep the original library filenames and exported interfaces.</li>
+      <li data-text="replaceLibraries">Work on a copy of the APK. Replace lib/arm64-v8a/liblame-lib.so for LAME. For FFmpeg, replace libavutil.so, libswresample.so, libavcodec.so and libavformat.so together in lib/arm64-v8a/ and keep the APK&#x27;s existing libffmpeg-bridge.so. Store the replacement files without ZIP compression. When recreating the archive, preserve the original entry paths and compression methods for the other files, and omit the old signature entries.</li>
+      <li data-text="signArchive">Save the modified archive as replacement-unsigned.apk. Align it with Android SDK Build Tools, then sign with a key you control and verify the result. Use keytool from the JDK to create a local keystore if needed.</li>
     </ol>
     <pre><code>keytool -genkeypair -keystore replacement-test.p12 -storetype PKCS12 -alias replacement-test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Library Replacement Test"
 zipalign -P 16 -f 4 replacement-unsigned.apk replacement-aligned.apk
@@ -66,19 +79,231 @@ apksigner sign --ks replacement-test.p12 --ks-key-alias replacement-test --out r
 apksigner verify --verbose replacement.apk
 zipalign -c -P 16 4 replacement.apk
 adb install replacement.apk</code></pre>
-    <p>Use a spare device or emulator without the official app installed. The modified APK uses your signing key and cannot update the official installation. To check LAME, record and play an MP3 clip. To check FFmpeg, trim an MP3 clip in the audio editor, save it as a new clip and play the result.</p>
-    <div lang="zh-CN">
-      <p>请使用与源码下载项所列应用版本对应的单体 APK。以下以 <code>arm64-v8a</code> 为例，重建时请使用 APK 和测试设备均支持的 ABI。</p>
-      <ol>
-        <li>解压对应的源码 ZIP，按照 <code>BUILD-AND-NOTICES.txt</code> 使用 Android NDK、CMake 和 Ninja 重建修改后的库。保留原库文件名和导出接口。</li>
-        <li>复制一份 APK 进行替换。LAME 替换 <code>lib/arm64-v8a/liblame-lib.so</code>。FFmpeg 在 <code>lib/arm64-v8a/</code> 下成组替换 <code>libavutil.so</code>、<code>libswresample.so</code>、<code>libavcodec.so</code> 和 <code>libavformat.so</code>，保留原 APK 的 <code>libffmpeg-bridge.so</code>。替换的库以不压缩方式写入，重新打包时保留其他文件的归档路径和压缩方式，并去掉旧签名条目。</li>
-        <li>将换库后的归档保存为 <code>replacement-unsigned.apk</code>，按上方命令对齐、用自己的密钥重签、校验并安装。</li>
-      </ol>
-      <p>请在未安装正式版的备用设备或模拟器上验证。自签 APK 无法覆盖正式版。验证 LAME 时，录制一段 MP3 并播放。验证 FFmpeg 时，在音频编辑页裁剪一段 MP3，另存为新片段后播放。</p>
-    </div>
-    <p><a href="https://developer.android.com/tools/zipalign">Android zipalign documentation</a> · <a href="https://developer.android.com/tools/apksigner">Android apksigner documentation</a></p>
+    <p data-text="checkReplacement">Use a spare device or emulator without the official app installed. The modified APK uses your signing key and cannot update the official installation. To check LAME, record and play an MP3 clip. To check FFmpeg, trim an MP3 clip in the audio editor, save it as a new clip and play the result.</p>
+    <p><a href="https://developer.android.com/tools/zipalign" data-text="zipalignDocs">Android zipalign documentation</a> · <a href="https://developer.android.com/tools/apksigner" data-text="apksignerDocs">Android apksigner documentation</a></p>
   </section>
-  <p><a href="index.html">Privacy Policy</a></p>
+  <p><a href="index.html" data-text="privacy">Privacy Policy</a></p>
 </main>
+<script>
+  (() => {
+    const translations = {
+      "en": {
+        "title": "Open Source Licenses",
+        "ffmpegUse": "Flashback Clips uses libraries from the FFmpeg project for audio decoding and waveform generation. These libraries are licensed under the GNU Lesser General Public License, version 2.1 or later.",
+        "ffmpegDownload": "Download FFmpeg source and build configuration",
+        "ffmpegLicense": "LGPL 2.1 license text",
+        "ffmpegProject": "FFmpeg project",
+        "lameUse": "Flashback Clips uses LAME to encode MP3 audio. LAME is licensed under the GNU Library General Public License, version 2 or later.",
+        "lameDownload": "Download LAME source and Android build configuration",
+        "lameLicense": "LGPL 2.0 license text",
+        "lameProject": "LAME project",
+        "verification": "Rebuild and replace Android libraries",
+        "verificationIntro": "Use a standalone Flashback Clips APK for the app version listed on the source download. The instructions below use arm64-v8a. Build for the ABI used by your APK and supported by your test device.",
+        "privacy": "Privacy Policy",
+        "unpackSource": "Unpack the corresponding source ZIP. Follow BUILD-AND-NOTICES.txt to build the modified library with the Android NDK, CMake and Ninja. Keep the original library filenames and exported interfaces.",
+        "replaceLibraries": "Work on a copy of the APK. Replace lib/arm64-v8a/liblame-lib.so for LAME. For FFmpeg, replace libavutil.so, libswresample.so, libavcodec.so and libavformat.so together in lib/arm64-v8a/ and keep the APK's existing libffmpeg-bridge.so. Store the replacement files without ZIP compression. When recreating the archive, preserve the original entry paths and compression methods for the other files, and omit the old signature entries.",
+        "signArchive": "Save the modified archive as replacement-unsigned.apk. Align it with Android SDK Build Tools, then sign with a key you control and verify the result. Use keytool from the JDK to create a local keystore if needed.",
+        "checkReplacement": "Use a spare device or emulator without the official app installed. The modified APK uses your signing key and cannot update the official installation. To check LAME, record and play an MP3 clip. To check FFmpeg, trim an MP3 clip in the audio editor, save it as a new clip and play the result.",
+        "zipalignDocs": "Android zipalign documentation",
+        "apksignerDocs": "Android apksigner documentation"
+      },
+      "zh-CN": {
+        "title": "开源许可",
+        "ffmpegUse": "回溯高光使用 FFmpeg 的库进行音频解码和波形生成。相关库采用 GNU 宽通用公共许可证 2.1 或更高版本。",
+        "ffmpegDownload": "下载 FFmpeg 源码与构建配置",
+        "ffmpegLicense": "LGPL 2.1 许可证原文",
+        "ffmpegProject": "FFmpeg 项目",
+        "lameUse": "回溯高光使用 LAME 编码 MP3 音频。LAME 采用 GNU 库通用公共许可证第 2 版或更高版本。",
+        "lameDownload": "下载 LAME 源码与 Android 构建配置",
+        "lameLicense": "LGPL 2.0 许可证原文",
+        "lameProject": "LAME 项目",
+        "verification": "重建及替换 Android 原生库",
+        "verificationIntro": "请使用与源码包所列版本相符的 Flashback Clips 单体 APK。以下以 arm64-v8a 为例。构建时请选用 APK 和测试设备均支持的 ABI。",
+        "privacy": "隐私政策",
+        "unpackSource": "解压对应的源码 ZIP。按照 BUILD-AND-NOTICES.txt，使用 Android NDK、CMake 和 Ninja 构建修改后的库。保留原库文件名和导出接口。",
+        "replaceLibraries": "在 APK 副本上操作。LAME 替换 lib/arm64-v8a/liblame-lib.so。FFmpeg 在 lib/arm64-v8a/ 中成组替换 libavutil.so、libswresample.so、libavcodec.so 和 libavformat.so，保留 APK 原有的 libffmpeg-bridge.so。替换的库以不压缩方式写入。重新打包时，保留其他文件原有的归档路径和压缩方式，并移除旧签名条目。",
+        "signArchive": "将修改后的归档保存为 replacement-unsigned.apk。使用 Android SDK Build Tools 对齐，用自己的密钥签名并验证结果。需要时可使用 JDK 的 keytool 创建本地密钥库。",
+        "checkReplacement": "请在未安装正式版的备用设备或模拟器上验证。自签 APK 无法覆盖正式版。验证 LAME 时，录制并播放一段 MP3。验证 FFmpeg 时，在音频编辑页裁剪一段 MP3，另存为新片段并播放。",
+        "zipalignDocs": "Android zipalign 文档",
+        "apksignerDocs": "Android apksigner 文档"
+      },
+      "zh-HK": {
+        "title": "開源授權",
+        "ffmpegUse": "Flashback Clips 使用 FFmpeg 的程式庫解碼音訊及產生波形。相關程式庫採用 GNU 較寬鬆通用公共授權條款第 2.1 版或更新版本。",
+        "ffmpegDownload": "下載 FFmpeg 原始碼及建置設定",
+        "ffmpegLicense": "LGPL 2.1 授權條款原文",
+        "ffmpegProject": "FFmpeg 專案",
+        "lameUse": "Flashback Clips 使用 LAME 編碼 MP3 音訊。LAME 採用 GNU 程式庫通用公共授權條款第 2 版或更新版本。",
+        "lameDownload": "下載 LAME 原始碼及 Android 建置設定",
+        "lameLicense": "LGPL 2.0 授權條款原文",
+        "lameProject": "LAME 專案",
+        "verification": "重新建置及替換 Android 原生程式庫",
+        "verificationIntro": "請使用與原始碼套件所列版本相符的 Flashback Clips 單體 APK。以下以 arm64-v8a 為例。請選用 APK 和測試裝置均支援的 ABI 來建置。",
+        "privacy": "私隱政策",
+        "unpackSource": "解壓對應的原始碼 ZIP。按照 BUILD-AND-NOTICES.txt，使用 Android NDK、CMake 和 Ninja 建置修改後的程式庫。保留原有的程式庫檔名與匯出介面。",
+        "replaceLibraries": "請在 APK 副本上操作。LAME 替換 lib/arm64-v8a/liblame-lib.so。FFmpeg 在 lib/arm64-v8a/ 內一併替換 libavutil.so、libswresample.so、libavcodec.so 和 libavformat.so，並保留 APK 原有的 libffmpeg-bridge.so。替換檔案不作 ZIP 壓縮。重新封裝時保留其他檔案的原有路徑和壓縮方式，並移除舊簽署項目。",
+        "signArchive": "將修改後的封存檔儲存為 replacement-unsigned.apk。使用 Android SDK Build Tools 對齊，再用自己的金鑰簽署及驗證。如有需要，可用 JDK 的 keytool 建立本機金鑰庫。",
+        "checkReplacement": "請在未安裝正式版的備用裝置或模擬器上驗證。自行簽署的 APK 無法覆蓋正式版。驗證 LAME 時，錄製並播放一段 MP3。驗證 FFmpeg 時，在音訊編輯器裁剪 MP3，另存為新片段後播放。",
+        "zipalignDocs": "Android zipalign 文件",
+        "apksignerDocs": "Android apksigner 文件"
+      },
+      "zh-TW": {
+        "title": "開放原始碼授權",
+        "ffmpegUse": "Flashback Clips 使用 FFmpeg 的函式庫解碼音訊及產生波形。相關函式庫採用 GNU 較寬鬆通用公共授權條款第 2.1 版或更新版本。",
+        "ffmpegDownload": "下載 FFmpeg 原始碼與建置設定",
+        "ffmpegLicense": "LGPL 2.1 授權條款原文",
+        "ffmpegProject": "FFmpeg 專案",
+        "lameUse": "Flashback Clips 使用 LAME 編碼 MP3 音訊。LAME 採用 GNU 函式庫通用公共授權條款第 2 版或更新版本。",
+        "lameDownload": "下載 LAME 原始碼與 Android 建置設定",
+        "lameLicense": "LGPL 2.0 授權條款原文",
+        "lameProject": "LAME 專案",
+        "verification": "重新建置及替換 Android 原生函式庫",
+        "verificationIntro": "請使用與原始碼套件所列版本相符的 Flashback Clips 獨立 APK。以下以 arm64-v8a 為例。請針對 APK 與測試裝置均支援的 ABI 建置。",
+        "privacy": "隱私權政策",
+        "unpackSource": "解壓縮對應的原始碼 ZIP。依照 BUILD-AND-NOTICES.txt，使用 Android NDK、CMake 和 Ninja 建置修改後的函式庫。保留原本的函式庫檔名和匯出介面。",
+        "replaceLibraries": "請對 APK 副本操作。LAME 替換 lib/arm64-v8a/liblame-lib.so。FFmpeg 在 lib/arm64-v8a/ 中一併替換 libavutil.so、libswresample.so、libavcodec.so 和 libavformat.so，並保留 APK 原有的 libffmpeg-bridge.so。替換檔案請以不壓縮的方式寫入 ZIP。重新封裝時保留其他檔案的原始路徑和壓縮方式，並移除舊簽章項目。",
+        "signArchive": "將修改後的封存檔儲存為 replacement-unsigned.apk。使用 Android SDK Build Tools 對齊，接著用自己的金鑰簽署並驗證。如有需要，可用 JDK 的 keytool 建立本機金鑰庫。",
+        "checkReplacement": "請在未安裝正式版的備用裝置或模擬器上驗證。自行簽署的 APK 無法覆蓋正式版。驗證 LAME 時，錄製並播放一段 MP3。驗證 FFmpeg 時，在音訊編輯器裁剪 MP3，另存為新片段後播放。",
+        "zipalignDocs": "Android zipalign 文件",
+        "apksignerDocs": "Android apksigner 文件"
+      },
+      "ja": {
+        "title": "オープンソースライセンス",
+        "ffmpegUse": "Flashback Clips は、音声のデコードと波形の生成に FFmpeg プロジェクトのライブラリを使用しています。これらは GNU 劣等一般公衆利用許諾書のバージョン 2.1 またはそれ以降でライセンスされています。",
+        "ffmpegDownload": "FFmpeg のソースコードとビルド設定をダウンロード",
+        "ffmpegLicense": "LGPL 2.1 の原文",
+        "ffmpegProject": "FFmpeg プロジェクト",
+        "lameUse": "Flashback Clips は、MP3 音声のエンコードに LAME を使用しています。LAME は GNU ライブラリ一般公衆利用許諾書のバージョン 2 またはそれ以降でライセンスされています。",
+        "lameDownload": "LAME のソースコードと Android ビルド設定をダウンロード",
+        "lameLicense": "LGPL 2.0 の原文",
+        "lameProject": "LAME プロジェクト",
+        "verification": "Android ライブラリの再ビルドと差し替え",
+        "verificationIntro": "ソースパッケージに記載されたバージョンと一致する Flashback Clips の単体 APK を使用してください。以下は arm64-v8a の例です。APK とテスト端末の両方が対応する ABI 向けにビルドしてください。",
+        "privacy": "プライバシーポリシー",
+        "unpackSource": "対応するソース ZIP を展開します。BUILD-AND-NOTICES.txt に従い、Android NDK、CMake、Ninja で変更後のライブラリをビルドします。元のファイル名と公開インターフェースは維持してください。",
+        "replaceLibraries": "APK のコピーを使って作業します。LAME の場合は lib/arm64-v8a/liblame-lib.so を差し替えます。FFmpeg の場合は lib/arm64-v8a/ 内の libavutil.so、libswresample.so、libavcodec.so、libavformat.so をまとめて差し替え、既存の libffmpeg-bridge.so は残します。差し替えたファイルは ZIP に無圧縮で格納します。再パッケージ時には、ほかのファイルのパスと圧縮方式を維持し、古い署名エントリを除外してください。",
+        "signArchive": "変更後のアーカイブを replacement-unsigned.apk として保存します。Android SDK Build Tools でアラインメントを行い、自分の鍵で署名して結果を検証します。必要に応じて JDK の keytool でローカルのキーストアを作成できます。",
+        "checkReplacement": "正式版がインストールされていない予備端末またはエミュレーターで確認します。自分の鍵で署名した APK は正式版を上書きできません。LAME の確認には MP3 を録音して再生します。FFmpeg の確認には音声編集画面で MP3 をトリミングし、新しいクリップとして保存して再生します。",
+        "zipalignDocs": "Android zipalign のドキュメント",
+        "apksignerDocs": "Android apksigner のドキュメント"
+      },
+      "ko": {
+        "title": "오픈 소스 라이선스",
+        "ffmpegUse": "Flashback Clips는 오디오 디코딩과 파형 생성에 FFmpeg 프로젝트의 라이브러리를 사용합니다. 이 라이브러리에는 GNU 약소 일반 공중 사용 허가서 버전 2.1 이상이 적용됩니다.",
+        "ffmpegDownload": "FFmpeg 소스 코드 및 빌드 설정 다운로드",
+        "ffmpegLicense": "LGPL 2.1 라이선스 원문",
+        "ffmpegProject": "FFmpeg 프로젝트",
+        "lameUse": "Flashback Clips는 MP3 오디오 인코딩에 LAME을 사용합니다. LAME에는 GNU 라이브러리 일반 공중 사용 허가서 버전 2 이상이 적용됩니다.",
+        "lameDownload": "LAME 소스 코드 및 Android 빌드 설정 다운로드",
+        "lameLicense": "LGPL 2.0 라이선스 원문",
+        "lameProject": "LAME 프로젝트",
+        "verification": "Android 라이브러리 다시 빌드 및 교체",
+        "verificationIntro": "소스 패키지에 표시된 버전과 같은 Flashback Clips 단독 APK를 사용하세요. 아래는 arm64-v8a를 예로 듭니다. APK와 테스트 기기에서 모두 지원하는 ABI용으로 빌드하세요.",
+        "privacy": "개인정보 처리방침",
+        "unpackSource": "해당 소스 ZIP을 풉니다. BUILD-AND-NOTICES.txt에 따라 Android NDK, CMake, Ninja로 수정한 라이브러리를 빌드하세요. 기존 라이브러리 파일 이름과 외부에 공개된 인터페이스를 유지하세요.",
+        "replaceLibraries": "APK 사본으로 작업하세요. LAME은 lib/arm64-v8a/liblame-lib.so를 교체합니다. FFmpeg는 lib/arm64-v8a/의 libavutil.so, libswresample.so, libavcodec.so, libavformat.so를 함께 교체하고 기존 libffmpeg-bridge.so를 유지합니다. 교체한 파일은 ZIP에서 압축하지 않습니다. 다시 패키징할 때 다른 파일의 기존 경로와 압축 방식은 유지하고 이전 서명 항목은 제외하세요.",
+        "signArchive": "수정한 아카이브를 replacement-unsigned.apk로 저장합니다. Android SDK Build Tools로 정렬한 뒤 직접 관리하는 키로 서명하고 결과를 검증하세요. 필요하면 JDK의 keytool로 로컬 키 저장소를 만들 수 있습니다.",
+        "checkReplacement": "공식 앱이 설치되지 않은 여분의 기기나 에뮬레이터에서 확인하세요. 직접 서명한 APK로는 공식 앱을 업데이트할 수 없습니다. LAME을 확인하려면 MP3 클립을 녹음하고 재생하세요. FFmpeg를 확인하려면 오디오 편집기에서 MP3를 자르고 새 클립으로 저장한 뒤 재생하세요.",
+        "zipalignDocs": "Android zipalign 문서",
+        "apksignerDocs": "Android apksigner 문서"
+      },
+      "es": {
+        "title": "Licencias de código abierto",
+        "ffmpegUse": "Flashback Clips usa bibliotecas del proyecto FFmpeg para decodificar audio y generar formas de onda. Estas bibliotecas se distribuyen bajo la Licencia Pública General Reducida de GNU, versión 2.1 o posterior.",
+        "ffmpegDownload": "Descargar el código fuente y la configuración de compilación de FFmpeg",
+        "ffmpegLicense": "Texto original de la licencia LGPL 2.1",
+        "ffmpegProject": "Proyecto FFmpeg",
+        "lameUse": "Flashback Clips usa LAME para codificar audio MP3. LAME se distribuye bajo la Licencia Pública General para Bibliotecas de GNU, versión 2 o posterior.",
+        "lameDownload": "Descargar el código fuente de LAME y la configuración de compilación para Android",
+        "lameLicense": "Texto original de la licencia LGPL 2.0",
+        "lameProject": "Proyecto LAME",
+        "verification": "Recompilar y reemplazar bibliotecas de Android",
+        "verificationIntro": "Usa un APK autónomo de Flashback Clips de la versión indicada en el paquete de código fuente. Los pasos usan arm64-v8a como ejemplo. Compila para la ABI del APK que también admita el dispositivo de prueba.",
+        "privacy": "Política de privacidad",
+        "unpackSource": "Descomprime el ZIP de código fuente correspondiente. Sigue BUILD-AND-NOTICES.txt para compilar la biblioteca modificada con Android NDK, CMake y Ninja. Conserva los nombres de archivo y las interfaces exportadas originales.",
+        "replaceLibraries": "Trabaja sobre una copia del APK. Para LAME, reemplaza lib/arm64-v8a/liblame-lib.so. Para FFmpeg, reemplaza juntos libavutil.so, libswresample.so, libavcodec.so y libavformat.so en lib/arm64-v8a/ y conserva el libffmpeg-bridge.so existente. Guarda los archivos reemplazados sin compresión ZIP. Al volver a empaquetar, conserva las rutas y los métodos de compresión originales de los demás archivos y excluye las entradas de la firma anterior.",
+        "signArchive": "Guarda el archivo modificado como replacement-unsigned.apk. Alinéalo con Android SDK Build Tools, fírmalo con una clave que controles y verifica el resultado. Si necesitas un almacén de claves local, créalo con keytool del JDK.",
+        "checkReplacement": "Prueba en otro dispositivo o un emulador sin la aplicación oficial instalada. El APK firmado con tu clave no puede actualizar la instalación oficial. Para comprobar LAME, graba y reproduce un clip MP3. Para comprobar FFmpeg, recorta un MP3 en el editor de audio, guárdalo como clip nuevo y reprodúcelo.",
+        "zipalignDocs": "Documentación de Android zipalign",
+        "apksignerDocs": "Documentación de Android apksigner"
+      },
+      "pt": {
+        "title": "Licenças de código aberto",
+        "ffmpegUse": "O Flashback Clips usa bibliotecas do projeto FFmpeg para decodificar áudio e gerar formas de onda. Essas bibliotecas são licenciadas sob a Licença Pública Geral Menor do GNU, versão 2.1 ou posterior.",
+        "ffmpegDownload": "Baixar o código-fonte e a configuração de compilação do FFmpeg",
+        "ffmpegLicense": "Texto original da licença LGPL 2.1",
+        "ffmpegProject": "Projeto FFmpeg",
+        "lameUse": "O Flashback Clips usa o LAME para codificar áudio MP3. O LAME é licenciado sob a Licença Pública Geral de Bibliotecas do GNU, versão 2 ou posterior.",
+        "lameDownload": "Baixar o código-fonte do LAME e a configuração de compilação para Android",
+        "lameLicense": "Texto original da licença LGPL 2.0",
+        "lameProject": "Projeto LAME",
+        "verification": "Recompilar e substituir bibliotecas do Android",
+        "verificationIntro": "Use um APK independente do Flashback Clips da versão indicada no pacote de código-fonte. Os passos usam arm64-v8a como exemplo. Compile para a ABI do APK que também seja compatível com o dispositivo de teste.",
+        "privacy": "Política de privacidade",
+        "unpackSource": "Extraia o ZIP de código-fonte correspondente. Siga BUILD-AND-NOTICES.txt para compilar a biblioteca modificada com Android NDK, CMake e Ninja. Preserve os nomes de arquivo e as interfaces exportadas originais.",
+        "replaceLibraries": "Trabalhe em uma cópia do APK. Para o LAME, substitua lib/arm64-v8a/liblame-lib.so. Para o FFmpeg, substitua juntos libavutil.so, libswresample.so, libavcodec.so e libavformat.so em lib/arm64-v8a/ e mantenha o libffmpeg-bridge.so existente. Armazene os arquivos substituídos sem compressão ZIP. Ao reempacotar, preserve os caminhos e métodos de compressão originais dos demais arquivos e exclua as entradas da assinatura antiga.",
+        "signArchive": "Salve o arquivo modificado como replacement-unsigned.apk. Alinhe-o com Android SDK Build Tools, assine-o com uma chave sob seu controle e verifique o resultado. Se precisar de um keystore local, crie-o com o keytool do JDK.",
+        "checkReplacement": "Teste em um dispositivo reserva ou emulador sem o aplicativo oficial instalado. O APK assinado com sua chave não pode atualizar a instalação oficial. Para verificar o LAME, grave e reproduza um clipe MP3. Para verificar o FFmpeg, recorte um MP3 no editor de áudio, salve-o como um novo clipe e reproduza o resultado.",
+        "zipalignDocs": "Documentação do Android zipalign",
+        "apksignerDocs": "Documentação do Android apksigner"
+      },
+      "id": {
+        "title": "Lisensi sumber terbuka",
+        "ffmpegUse": "Flashback Clips menggunakan pustaka dari proyek FFmpeg untuk mendekode audio dan membuat bentuk gelombang. Pustaka ini dilisensikan dengan GNU Lesser General Public License versi 2.1 atau yang lebih baru.",
+        "ffmpegDownload": "Unduh kode sumber dan konfigurasi build FFmpeg",
+        "ffmpegLicense": "Teks asli lisensi LGPL 2.1",
+        "ffmpegProject": "Proyek FFmpeg",
+        "lameUse": "Flashback Clips menggunakan LAME untuk mengodekan audio MP3. LAME dilisensikan dengan GNU Library General Public License versi 2 atau yang lebih baru.",
+        "lameDownload": "Unduh kode sumber LAME dan konfigurasi build Android",
+        "lameLicense": "Teks asli lisensi LGPL 2.0",
+        "lameProject": "Proyek LAME",
+        "verification": "Membangun ulang dan mengganti pustaka Android",
+        "verificationIntro": "Gunakan APK mandiri Flashback Clips dengan versi yang tercantum pada paket sumber. Langkah berikut menggunakan arm64-v8a sebagai contoh. Lakukan build untuk ABI yang digunakan APK dan didukung perangkat uji.",
+        "privacy": "Kebijakan Privasi",
+        "unpackSource": "Ekstrak ZIP sumber yang sesuai. Ikuti BUILD-AND-NOTICES.txt untuk membangun pustaka yang dimodifikasi dengan Android NDK, CMake, dan Ninja. Pertahankan nama file dan antarmuka yang diekspor oleh pustaka asli.",
+        "replaceLibraries": "Gunakan salinan APK. Untuk LAME, ganti lib/arm64-v8a/liblame-lib.so. Untuk FFmpeg, ganti libavutil.so, libswresample.so, libavcodec.so, dan libavformat.so sekaligus di lib/arm64-v8a/ dan pertahankan libffmpeg-bridge.so yang ada. Simpan file pengganti tanpa kompresi ZIP. Saat mengemas ulang, pertahankan jalur serta metode kompresi asli file lain dan hapus entri tanda tangan lama.",
+        "signArchive": "Simpan arsip yang dimodifikasi sebagai replacement-unsigned.apk. Selaraskan dengan Android SDK Build Tools, tanda tangani dengan kunci yang Anda kendalikan, lalu verifikasi hasilnya. Bila perlu, gunakan keytool dari JDK untuk membuat keystore lokal.",
+        "checkReplacement": "Uji pada perangkat cadangan atau emulator tanpa aplikasi resmi yang terpasang. APK yang ditandatangani dengan kunci Anda tidak dapat memperbarui instalasi resmi. Untuk memeriksa LAME, rekam lalu putar klip MP3. Untuk memeriksa FFmpeg, pangkas MP3 di editor audio, simpan sebagai klip baru, lalu putar hasilnya.",
+        "zipalignDocs": "Dokumentasi Android zipalign",
+        "apksignerDocs": "Dokumentasi Android apksigner"
+      }
+    };
+    const picker = document.getElementById("language-picker");
+    const select = document.getElementById("page-language");
+    const label = picker.querySelector("label");
+    const localizedElements = document.querySelectorAll("[data-text]");
+    const storageKey = "flashback-clips-open-source-language";
+
+    function showLanguage(requestedLanguage) {
+      const language = Object.prototype.hasOwnProperty.call(translations, requestedLanguage) ? requestedLanguage : "en";
+      const text = translations[language];
+      for (const element of localizedElements) {
+        element.textContent = text[element.dataset.text];
+      }
+      document.documentElement.lang = language;
+      document.title = "Flashback Clips – " + text.title;
+      select.value = language;
+      label.textContent = select.selectedOptions[0].dataset.label;
+    }
+
+    let savedLanguage = "en";
+    try {
+      savedLanguage = localStorage.getItem(storageKey) || "en";
+    } catch {
+      // Language switching still works without browser storage.
+    }
+    showLanguage(savedLanguage);
+    picker.hidden = false;
+
+    select.addEventListener("change", () => {
+      showLanguage(select.value);
+      try {
+        localStorage.setItem(storageKey, select.value);
+      } catch {
+        // The current selection remains active for this page.
+      }
+    });
+  })();
+</script>
 </body>
 </html>
